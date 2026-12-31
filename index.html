@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0D0B1A"><link rel="icon" href="data:,"><title>Сюрприз для Юли</title>
+<style>
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;src:url(fonts/cormorant-garamond-cyrillic-500-italic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Comfortaa';font-style:normal;font-weight:500;src:url(fonts/comfortaa-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Comfortaa';font-style:normal;font-weight:500;src:url(fonts/comfortaa-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+:root{--ac:#F3C6FF;--tx:#fff;--t2:#D6D0EE;--rw:min(64vw,300px,calc((100dvh - 470px)/1.3))}
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;overflow:hidden;background:#0D0B1A;color:var(--tx);font:500 16px Comfortaa,system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+#v{position:fixed;left:50%;top:41%;width:calc(var(--rw)*.93);height:calc(var(--rw)*1.3*.95);object-fit:cover;border-radius:50%;transform:translate(-50%,-50%) scaleX(-1);box-shadow:0 0 0 7px rgba(255,255,255,.1),0 0 50px rgba(243,198,255,.3);background:#120E28}
+.sh{position:fixed;inset:0;background:radial-gradient(circle at 50% 38%,rgba(106,75,224,.42),transparent 60%),radial-gradient(circle at 85% 92%,rgba(184,64,154,.28),transparent 50%)}
+h1{position:fixed;top:calc(env(safe-area-inset-top) + 22px);left:0;right:0;margin:0;text-align:center;font:italic 500 26px 'Cormorant Garamond',Georgia,serif;text-shadow:0 2px 12px #000}
+#ring{position:fixed;left:50%;top:41%;width:var(--rw);transform:translate(-50%,-50%);overflow:visible}
+#ring path{fill:none;stroke-linecap:round}
+#bgp{stroke:rgba(255,255,255,.28);stroke-width:3}
+#pr{stroke:var(--ac);stroke-width:4;stroke-dasharray:0 100;transition:stroke-dasharray .35s,stroke .4s}
+[data-s=idle] #bgp{animation:br 2.5s ease-in-out infinite alternate}
+@keyframes br{from{opacity:.35}to{opacity:1}}
+[data-s=match] #pr{stroke:#FFD98A;filter:drop-shadow(0 0 10px #FFD98A)}
+[data-s=stranger] #pr{stroke:#F2A7C3}
+[data-s=listen] .sh{background:radial-gradient(circle at 50% 41%,#fff 0,#fff 34%,#ffe7f7 62%,#f3c6ff 100%)}
+#fx{position:fixed;inset:0;pointer-events:none}
+#fog{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity 1s;background:radial-gradient(circle at 30% 40%,rgba(255,255,255,.42),transparent 55%),radial-gradient(circle at 72% 62%,rgba(255,255,255,.36),transparent 55%);animation:dr 9s ease-in-out infinite alternate}
+@keyframes dr{to{transform:translate(6%,-4%) scale(1.15)}}
+[data-s=unsure] #fog{opacity:1}
+body.dark::after{content:"";position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 90px 28px rgba(255,236,200,.6)}
+#dock{position:fixed;left:0;right:0;bottom:0;padding:0 18px calc(env(safe-area-inset-bottom) + 20px);display:flex;flex-direction:column;align-items:center;gap:14px}
+#chip{font-size:13px;padding:7px 14px;border-radius:99px;background:rgba(18,14,40,.65);border:1px solid rgba(255,255,255,.22);opacity:0;transition:opacity .3s}
+#chip.on{opacity:1}
+.card{width:100%;max-width:420px;padding:16px 18px;text-align:center;border-radius:24px;background:rgba(18,14,40,.6);border:1px solid rgba(255,255,255,.22);box-shadow:0 8px 30px rgba(0,0,0,.5)}
+#say{margin:0;min-height:2.5em;font:italic 500 24px/1.25 'Cormorant Garamond',Georgia,serif;display:flex;align-items:center;justify-content:center}
+#sub{margin:8px 0 0;font-size:13px;color:var(--t2);min-height:1.2em}
+#dots{display:flex;gap:7px;justify-content:center;margin-top:10px;min-height:9px}
+#dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.28);transition:background .3s}
+#dots i.f{background:var(--ac)}
+#go{width:100%;max-width:420px;height:52px;border:0;border-radius:99px;color:#fff;font:inherit;background:linear-gradient(90deg,#6A4BE0,#B8409A);box-shadow:0 8px 22px rgba(106,75,224,.4)}
+#go:disabled{opacity:.55}
+#panel{position:fixed;inset:0;z-index:5;overflow:auto;background:rgba(13,11,26,.97);padding:calc(env(safe-area-inset-top) + 18px) 18px 30px;font-size:14px}
+#panel[hidden]{display:none}
+#panel label{display:block;margin:12px 0 2px}#panel input[type=range]{width:100%}
+#panel button{margin:6px 6px 0 0;padding:10px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;font:inherit}
+#info{margin:12px 0;color:var(--t2);white-space:pre-wrap;font-size:13px}
+</style></head>
+<body data-s="load">
+<video id="v" playsinline muted></video><div class="sh"></div>
+<h1 id="t">Свет мой, зеркальце, скажи…</h1>
+<svg id="ring" viewBox="0 0 200 260"><path id="bgp" d="M100 8A92 122 0 1 1 99.9 8"/><path id="pr" d="M100 8A92 122 0 1 1 99.9 8" pathLength="100"/></svg>
+<canvas id="fx"></canvas><div id="fog"></div>
+<div id="dock"><span id="chip"></span>
+<div class="card"><p id="say"></p><p id="sub"></p><div id="dots"></div></div>
+<button id="go" disabled>…</button></div>
+<section id="panel" hidden><h2>Отладка</h2><div id="sl"></div><div id="info"></div>
+<button id="b1">Снять эталон</button><button id="b2">Из файлов</button><button id="b3">Очистить эталон</button><button id="b4">Сбросить пороги</button><button id="b5">Закрыть</button>
+<input type="file" id="fi" accept="image/*" multiple hidden></section>
+<script src="vendor/ort.wasm.min.js"></script>
+<script type="module">
+import {FaceLandmarker,FilesetResolver} from './vendor/vision_bundle.mjs';
+const $=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const D={accept:.45,reject:.30,sharp:12,bmin:35,bmax:215,face:.16,yaw:.35};
+const S={...D,...JSON.parse(localStorage.cfg||'{}')};let ref=JSON.parse(localStorage.ref||'[]');
+const TX={
+match:['Ты, царевна, всех милее, всех румяней и белее.','Спорить глупо: на свете всех милее ты.','Опять ты! Красивее тебя здесь никого нет.','Зеркала не врут, а я самое честное из них. Ты прекрасна.','Вот она. Самая лучшая на свете, всё по списку.','Узнаю с первого взгляда. Сегодня ты особенно хороша.'],
+stranger:['Ты очаровательна, но я жду другую красавицу.','Приятно познакомиться! Только мои главные комплименты заказаны одной особе.','Красиво, красиво, но мимо: я ищу одну известную мне девушку.','Хозяйка зеркальца отлучилась, я пока вежливо помолчу.','Я зеркальце непростое: хвалю только хозяйку. Улыбка у тебя при этом замечательная.'],
+unsure:['В зеркале туман… Подойди ближе и спроси меня ещё раз.','Что-то я плохо вижу. Повернись к свету?','Туман на стекле. Протру и посмотрю ещё раз.'],
+none:['Я тебя не вижу. Встань напротив и посмотри прямо.','Где же ты? Подойди к зеркалу.']};
+const H={far:'подойди ближе',dark:'повернись к свету',bright:'слишком светло',turn:'смотри прямо',blur:'замри на секунду',many:'в кадре должна быть одна',noface:'встань перед зеркалом'};
+const last={},pick=k=>{const a=TX[k];let i;do i=Math.random()*a.length|0;while(a.length>1&&i===last[k]);last[k]=i;return a[i]};
+const med=a=>{a=[...a].sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+const dot=(a,b)=>{let s=0;for(let i=0;i<a.length;i++)s+=a[i]*b[i];return s};
+const score=e=>{const s=ref.map(r=>dot(r,e)).sort((a,b)=>b-a).slice(0,3);return s.reduce((a,b)=>a+b,0)/s.length};
+const T=[[38.2946,51.6963],[73.5318,51.5014],[56.0252,71.7366],[41.5493,92.3655],[70.7299,92.2041]];
+const say=$('#say'),sub=$('#sub'),chip=$('#chip'),go=$('#go'),dots=$('#dots'),vid=$('#v');
+let lm,sf,busy=0,tt,ct,info='';
+dots.innerHTML='<i></i>'.repeat(8);
+const type=txt=>{clearInterval(tt);say.textContent='';let i=0;tt=setInterval(()=>{say.textContent=txt.slice(0,++i);if(i>=txt.length)clearInterval(tt)},30)};
+const view=(s,txt,sb='',btn,dis=0)=>{document.body.dataset.s=s;if(txt)type(txt);sub.textContent=sb;if(btn)go.textContent=btn;go.disabled=!!dis};
+const hint=w=>{chip.textContent=H[w]||'';chip.classList.toggle('on',!!H[w]);document.body.classList.toggle('dark',w==='dark')};
+const prog=n=>{$('#pr').style.strokeDasharray=`${n/8*100} 100`;[...dots.children].forEach((d,i)=>d.classList.toggle('f',i<n))};
+// выравнивание по 5 точкам до 112x112 (преобразование подобия)
+function simil(P){let mx=0,my=0,tx=0,ty=0;P.forEach((p,i)=>{mx+=p[0];my+=p[1];tx+=T[i][0];ty+=T[i][1]});const n=5;mx/=n;my/=n;tx/=n;ty/=n;
+let a=0,b=0,d=0;P.forEach((p,i)=>{const x=p[0]-mx,y=p[1]-my,u=T[i][0]-tx,v=T[i][1]-ty;a+=x*u+y*v;b+=x*v-y*u;d+=x*x+y*y});
+const c=a/d,s=b/d;return[c,s,tx-(c*mx-s*my),ty-(s*mx+c*my)]}
+const AC=document.createElement('canvas');AC.width=AC.height=112;const ax=AC.getContext('2d',{willReadFrequently:true});
+async function analyze(src,w,h,r){
+ const f=r.faceLandmarks;if(!f.length)return{why:'noface'};if(f.length>1)return{why:'many'};
+ const L=f[0],p=i=>[L[i].x*w,L[i].y*h],P=[p(468),p(473),p(1),p(61),p(291)];
+ const ed=Math.hypot(P[1][0]-P[0][0],P[1][1]-P[0][1]),a=p(234),b=p(454);
+ if(Math.hypot(a[0]-b[0],a[1]-b[1])/Math.min(w,h)<S.face)return{why:'far'};
+ if(Math.abs(P[2][0]-(P[0][0]+P[1][0])/2)/ed>S.yaw)return{why:'turn'};
+ const[c,s,e,f2]=simil(P);ax.setTransform(c,s,-s,c,e,f2);ax.fillStyle='#000';ax.fillRect(-1e4,-1e4,2e4,2e4);ax.drawImage(src,0,0,w,h);ax.setTransform(1,0,0,1,0,0);
+ const d=ax.getImageData(0,0,112,112).data,g=new Float32Array(12544);let m=0;
+ for(let i=0;i<12544;i++){g[i]=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];m+=g[i]}m/=12544;
+ if(m<S.bmin)return{why:'dark',m};if(m>S.bmax)return{why:'bright',m};
+ let q=0,q2=0,k=0;for(let y=1;y<111;y++)for(let x=1;x<111;x++){const i=y*112+x,l=4*g[i]-g[i-1]-g[i+1]-g[i-112]-g[i+112];q+=l;q2+=l*l;k++}
+ if(q2/k-(q/k)**2<S.sharp)return{why:'blur',m};
+ const o=await sf.run({[sf.inputNames[0]]:new ort.Tensor('uint8',new Uint8Array(d.buffer,d.byteOffset,d.length),[1,112,112,4])});
+ const v=Array.from(o[sf.outputNames[0]].data),n=Math.hypot(...v);return{emb:v.map(z=>z/n),m};
+}
+const frame=()=>analyze(vid,vid.videoWidth,vid.videoHeight,lm.detectForVideo(vid,performance.now()));
+async function ask(){
+ if(busy)return;if(!ref.length){$('#panel').hidden=0;return}busy=1;prog(0);view('listen','Зеркальце думает…','',  'Подожди немного',1);
+ const sc=[],t0=Date.now();let why='noface',lb=0;const cnt={};
+ while(sc.length<8&&Date.now()-t0<6000){await sleep(150);const a=await frame();
+  if(a.emb){const v=score(a.emb);sc.push(v);prog(sc.length);hint('');sub.textContent=`кадр ${sc.length} из 8`;info=`кадр ${sc.length}: ${v.toFixed(3)}`}else{why=a.why;cnt[why]=(cnt[why]||0)+1;if(a.m!=null)lb=Math.round(a.m);hint(why);info=`отказ: ${why}`}$('#info').textContent=info}
+ hint('');const m=sc.length>=4?med(sc):null;
+ info=sc.length?`серия: ${sc.map(x=>x.toFixed(2)).join(' ')}\nмедиана: ${m==null?'мало кадров':m.toFixed(3)}`:`кадров нет, причина: ${why}`;info+=`\nотказы: ${JSON.stringify(cnt)}, последняя яркость лица: ${lb}`;$('#info').textContent=info;
+ if(m==null){hint(why);view('unsure',pick(sc.length?'unsure':'none'),'','Спросить ещё раз')}
+ else if(m>=S.accept){view('match',pick('match'),'','Спросить ещё раз');navigator.vibrate?.(70);sparks()}
+ else if(m<S.reject)view('stranger',pick('stranger'),'','Попробовать снова');
+ else view('unsure',pick('unsure'),'','Спросить ещё раз');
+ busy=0;go.disabled=0;
+}
+function sparks(){const c=$('#fx'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const r=$('#ring').getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ const P=Array.from({length:40},()=>{const a=Math.random()*6.283,v=2+Math.random()*4;return{x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,l:1}});
+ (function s(){x.clearRect(0,0,c.width,c.height);let n=0;for(const p of P){if(p.l<=0)continue;n++;p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.l-=.014;x.globalAlpha=Math.max(p.l,0);x.fillStyle='#FFD98A';x.shadowColor='#FFD98A';x.shadowBlur=10;x.beginPath();x.arc(p.x,p.y,2.5,0,6.283);x.fill()}if(n)requestAnimationFrame(s);else x.clearRect(0,0,c.width,c.height)})()}
+// эталон
+const save=()=>{localStorage.ref=JSON.stringify(ref.map(v=>v.map(z=>+z.toFixed(5))));$('#info').textContent=`в эталоне векторов: ${ref.length}`};
+async function enrollCam(){const tips=['прямо','чуть влево','чуть вправо','подними подбородок','улыбнись','без улыбки','ближе к свету'];busy=1;let n=0,t0=Date.now();
+ while(n<20&&Date.now()-t0<60000){$('#info').textContent=`${n}/20: ${tips[n%tips.length]}`;await sleep(700);const a=await frame();if(a.emb){ref.push(a.emb);n++}}save();busy=0}
+async function enrollFiles(files){let ok=0,bad=0;busy=1;await lm.setOptions({runningMode:'IMAGE'});
+ let i=0;for(const f0 of files){sub.textContent=`${++i} из ${files.length}`;const f=typeof f0==='string'?await(await fetch('her/'+encodeURI(f0))).blob():f0;const bm=await createImageBitmap(f,{imageOrientation:'from-image'}),k=Math.min(1,1600/Math.max(bm.width,bm.height)),w=bm.width*k|0,h=bm.height*k|0;
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(bm,0,0,w,h);
+  const a=await analyze(c,w,h,lm.detect(c));if(a.emb){ref.push(a.emb);ok++}else bad++;
+  const c2=document.createElement('canvas');c2.width=w;c2.height=h;const y=c2.getContext('2d');y.translate(w,0);y.scale(-1,1);y.drawImage(c,0,0);
+  const b=await analyze(c2,w,h,lm.detect(c2));if(b.emb)ref.push(b.emb)}
+ await lm.setOptions({runningMode:'VIDEO'});save();$('#info').textContent+=`\nпринято ${ok}, отклонено ${bad}`;busy=0}
+// настройки
+const SL=[['accept','accept',.2,.8,.01],['reject','reject',.1,.6,.01],['sharp','резкость',5,80,1],['bmin','яркость мин',20,120,1],['bmax','яркость макс',150,255,1],['face','мин. размер лица',.1,.4,.01],['yaw','макс. поворот',.1,.5,.01]];
+$('#sl').innerHTML=SL.map(([k,n,a,b,s])=>`<label>${n}: <b id="o${k}">${S[k]}</b></label><input type=range id="r${k}" min=${a} max=${b} step=${s} value=${S[k]}>`).join('');
+SL.forEach(([k])=>$('#r'+k).oninput=e=>{S[k]=+e.target.value;$('#o'+k).textContent=S[k];localStorage.cfg=JSON.stringify(S)});
+$('#b1').onclick=()=>{$('#panel').hidden=1;enrollCam().then(()=>$('#panel').hidden=0)};$('#b2').onclick=()=>$('#fi').click();$('#fi').onchange=e=>enrollFiles(e.target.files);
+$('#b3').onclick=()=>{if(confirm('Удалить эталон?')){ref=[];save()}};$('#b4').onclick=()=>{Object.assign(S,D);localStorage.cfg='{}';SL.forEach(([k])=>{$('#r'+k).value=D[k];$('#o'+k).textContent=D[k]})};
+$('#b5').onclick=()=>{$('#panel').hidden=1;ready()};
+$('#t').onpointerdown=()=>ct=setTimeout(()=>{$('#panel').hidden=0;$('#info').textContent=`в эталоне векторов: ${ref.length}\n`+info},1500);$('#t').onpointerup=$('#t').onpointerleave=()=>clearTimeout(ct);
+go.onclick=ask;
+const ready=()=>{prog(0);hint('');ref.length?view('idle','Подойди и спроси','','Спросить зеркальце'):view('idle','Зеркальце ещё не знает хозяйку','положи её фото в папку her и перезапусти start.bat','Зеркальце ещё не знает хозяйку')};
+const auto=async()=>{try{const l=await(await fetch('her/list.json',{cache:'no-store'})).json(),sig=l.join('|');
+ if(!l.length){const r=await(await fetch('her/ref.json')).json();if(r.length){ref=r;localStorage.ref=JSON.stringify(r)}return}
+ if(localStorage.sig===sig&&ref.length)return;
+ view('load','Зеркальце запоминает хозяйку…','','…',1);ref=[];await enrollFiles(l);
+ if(ref.length)localStorage.sig=sig;else localStorage.removeItem('sig')}catch(e){}};
+try{view('load','Зеркальце просыпается…','','…',1);
+ const fs=await FilesetResolver.forVisionTasks('vendor/wasm');
+ const o=d=>({baseOptions:{modelAssetPath:'models/face_landmarker.task',delegate:d},runningMode:'VIDEO',numFaces:2});
+ try{lm=await FaceLandmarker.createFromOptions(fs,o('GPU'))}catch{lm=await FaceLandmarker.createFromOptions(fs,o('CPU'))}
+ ort.env.wasm.wasmPaths=new URL('vendor/',location.href).href;ort.env.wasm.numThreads=1;
+ sf=await ort.InferenceSession.create('models/face_sface_112_f16.onnx',{executionProviders:['wasm']});
+ vid.srcObject=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:960}},audio:false});await vid.play();
+ navigator.wakeLock?.request('screen').catch(()=>{});await auto();ready();
+}catch(e){view('err','Не получилось запуститься',String(e.message||e),'Нет',1)}
+</script></body></html>
